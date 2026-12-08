@@ -3,14 +3,6 @@
 
 import SwiftUI
 
-/// What the data usage block counts.
-enum NetworkUsageScope: String, CaseIterable {
-    /// Every physical interface: Wi-Fi, Ethernet, USB tethering.
-    case all
-    /// Only traffic over the Wi-Fi network joined right now.
-    case currentWiFi
-}
-
 /// The Network card's data usage block: download and upload totals kept
 /// across restarts, for everything or for the joined Wi-Fi network.
 struct NetworkUsageBlock: View {

@@ -3,6 +3,14 @@
 
 import Foundation
 
+/// What the data usage block counts.
+enum NetworkUsageScope: String, CaseIterable {
+    /// Every physical interface: Wi-Fi, Ethernet, USB tethering.
+    case all
+    /// Only traffic over the Wi-Fi network joined right now.
+    case currentWiFi
+}
+
 /// Bytes moved in each direction.
 struct NetworkUsageTotals: Codable, Equatable {
     var received: UInt64 = 0
@@ -148,10 +156,14 @@ struct NetworkUsageStore {
         return ledger
     }
 
-    func save(_ ledger: NetworkUsageLedger) {
-        guard let data = try? JSONEncoder().encode(ledger) else { return }
-        let directory = fileURL.deletingLastPathComponent()
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try? data.write(to: fileURL, options: [.atomic])
+    /// `container` bounds the owner-only permission fix and exists for tests.
+    var container: URL? = PrivateFileStore.containerURL
+
+    @discardableResult
+    func save(_ ledger: NetworkUsageLedger) -> Bool {
+        guard let data = try? JSONEncoder().encode(ledger),
+              PrivateFileStore.createDirectory(at: fileURL.deletingLastPathComponent(), container: container)
+        else { return false }
+        return PrivateFileStore.write(data, to: fileURL)
     }
 }

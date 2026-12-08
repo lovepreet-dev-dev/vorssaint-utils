@@ -502,6 +502,8 @@ enum DefaultsKey {
     static let monitorNetAddresses = "monitorNetAddresses"
     static let monitorNetTest = "monitorNetTest"
     static let networkSpeedUnit = "networkSpeedUnit" // bytes | bits, for every live network speed readout
+    static let monitorNetUsage = "monitorNetUsage" // data usage block shown; also gates its background tracking
+    static let networkUsageScope = "networkUsageScope" // all | currentWiFi
     static let monitorDiskUsage = "monitorDiskUsage"
     static let monitorDiskActivity = "monitorDiskActivity"
     static let monitorDiskSMART = "monitorDiskSMART"
@@ -1814,6 +1816,8 @@ enum Defaults {
         DefaultsKey.monitorNetAddresses: true,
         DefaultsKey.monitorNetTest: true,
         DefaultsKey.networkSpeedUnit: NetworkSpeedUnit.bytes.rawValue,
+        DefaultsKey.monitorNetUsage: true,
+        DefaultsKey.networkUsageScope: NetworkUsageScope.all.rawValue,
         DefaultsKey.monitorDiskUsage: true,
         DefaultsKey.monitorDiskActivity: true,
         DefaultsKey.monitorDiskSMART: true,

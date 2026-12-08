@@ -31,6 +31,7 @@ struct MonitorPanelConfig: View {
     @AppStorage(DefaultsKey.monitorNetApps) private var netApps = true
     @AppStorage(DefaultsKey.monitorNetTotals) private var netTotals = true
     @AppStorage(DefaultsKey.monitorNetTest) private var netTest = true
+    @AppStorage(DefaultsKey.monitorNetUsage) private var netUsage = true
     @AppStorage(DefaultsKey.monitorNetAddresses) private var netAddresses = true
 
     @AppStorage(DefaultsKey.monitorShowDisk) private var showDisk = true
@@ -150,6 +151,8 @@ struct MonitorPanelConfig: View {
                      options: AnyView(chartOption($graphNetwork)), summary: chartSummary(graphNetwork))
             itemTile(l10n.s.networkApps, symbol: "app.badge", value: $netApps, available: available)
             itemTile(l10n.s.monitorItemNetTotals, symbol: "sum", value: $netTotals, available: available)
+            itemTile(FeatureStrings.networkUsage(l10n.language).title, symbol: "chart.bar.doc.horizontal",
+                     value: $netUsage, available: available)
             itemTile(l10n.s.networkIPAddresses, symbol: "network", value: $netAddresses, available: available)
             itemTile(l10n.s.monitorItemNetTest, symbol: "gauge.with.needle", value: $netTest, available: available)
         case .disk:
@@ -229,6 +232,7 @@ struct MonitorPanelConfig: View {
                 Toggle(l10n.s.monitorItemNetSpeed, isOn: $netSpeed)
                 Toggle(l10n.s.networkApps, isOn: $netApps)
                 Toggle(l10n.s.monitorItemNetTotals, isOn: $netTotals)
+                Toggle(FeatureStrings.networkUsage(l10n.language).title, isOn: $netUsage)
                 Toggle(l10n.s.networkIPAddresses, isOn: $netAddresses)
                 Toggle(l10n.s.monitorItemNetTest, isOn: $netTest)
             }

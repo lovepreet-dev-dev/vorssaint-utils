@@ -52,19 +52,35 @@ final class NetworkUsageTracker: ObservableObject {
     }
 
     static var defaultFileURL: URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? URL(fileURLWithPath: NSTemporaryDirectory())
-        let folder = Bundle.main.bundleIdentifier ?? "com.vorssaint.utils"
-        return base.appendingPathComponent(folder, isDirectory: true)
-            .appendingPathComponent("NetworkUsage.json")
+        let container = PrivateFileStore.containerURL
+            ?? URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("com.vorssaint.utils")
+        return container.appendingPathComponent("NetworkUsage.json")
     }
 
     // MARK: - Lifecycle
 
-    /// Starts or stops tracking to match `enabled`. Safe to call repeatedly.
-    func setEnabled(_ enabled: Bool) {
+    // Touched only on the main thread.
+    private var preferencesObserver: NSObjectProtocol?
+
+    /// Tracks while the Network feature is installed and its data usage block
+    /// is shown; hiding the block or uninstalling the feature stops all work.
+    /// Safe to call repeatedly.
+    func syncWithPreferences() {
         dispatchPrecondition(condition: .onQueue(.main))
-        if enabled { start() } else { stop() }
+        if preferencesObserver == nil {
+            preferencesObserver = NotificationCenter.default.addObserver(
+                forName: UserDefaults.didChangeNotification, object: nil, queue: .main
+            ) { [weak self] _ in
+                self?.applyPreferences()
+            }
+        }
+        applyPreferences()
+    }
+
+    private func applyPreferences() {
+        let wanted = AppFeature.monitorNetwork.isAvailable
+            && UserDefaults.standard.bool(forKey: DefaultsKey.monitorNetUsage)
+        if wanted { start() } else { stop() }
     }
 
     private func start() {
@@ -111,6 +127,7 @@ final class NetworkUsageTracker: ObservableObject {
     }
 
     private func stop() {
+        guard !observers.isEmpty else { return }
         observers.forEach {
             NSWorkspace.shared.notificationCenter.removeObserver($0)
             NotificationCenter.default.removeObserver($0)
