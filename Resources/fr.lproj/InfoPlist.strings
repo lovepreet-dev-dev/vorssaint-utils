@@ -22,3 +22,7 @@
 "NSNetworkVolumesUsageDescription" = "Vorssaint organise les téléchargements WhatsApp confirmés dans un dossier de destination que vous choisissez explicitement. Nettoyage cherche aussi les captures d’écran oubliées si vous les enregistrez ici.";
 "NSRemovableVolumesUsageDescription" = "Vorssaint organise les téléchargements WhatsApp confirmés dans un dossier de destination que vous choisissez explicitement. Nettoyage cherche aussi les captures d’écran oubliées si vous les enregistrez ici.";
 "NSCalendarsFullAccessUsageDescription" = "Affiche vos prochains rendez-vous en haut de l’écran. Les événements du calendrier restent sur ce Mac.";
+
+/* macOS Location permission prompt, used only to read the Wi-Fi network name. */
+"NSLocationUsageDescription" = "Vorssaint utilise la localisation uniquement pour lire le nom du réseau Wi-Fi auquel vous êtes connecté, afin de compter l’utilisation des données par réseau. Votre position n’est jamais enregistrée ni partagée.";
+"NSLocationWhenInUseUsageDescription" = "Vorssaint utilise la localisation uniquement pour lire le nom du réseau Wi-Fi auquel vous êtes connecté, afin de compter l’utilisation des données par réseau. Votre position n’est jamais enregistrée ni partagée.";

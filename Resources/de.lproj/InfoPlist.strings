@@ -22,3 +22,7 @@
 "NSNetworkVolumesUsageDescription" = "Vorssaint organisiert bestätigte WhatsApp-Downloads in einem Zielordner, den du ausdrücklich auswählst. Aufräumen sucht außerdem nach vergessenen Bildschirmfotos, wenn du sie hier speicherst.";
 "NSRemovableVolumesUsageDescription" = "Vorssaint organisiert bestätigte WhatsApp-Downloads in einem Zielordner, den du ausdrücklich auswählst. Aufräumen sucht außerdem nach vergessenen Bildschirmfotos, wenn du sie hier speicherst.";
 "NSCalendarsFullAccessUsageDescription" = "Zeige deine anstehenden Termine im oberen Bildschirmbereich. Kalenderereignisse bleiben auf diesem Mac.";
+
+/* macOS Location permission prompt, used only to read the Wi-Fi network name. */
+"NSLocationUsageDescription" = "Vorssaint nutzt deinen Standort nur, um den Namen des WLANs zu lesen, mit dem du verbunden bist, damit die Datennutzung pro Netzwerk gezählt werden kann. Dein Standort wird nie gespeichert oder geteilt.";
+"NSLocationWhenInUseUsageDescription" = "Vorssaint nutzt deinen Standort nur, um den Namen des WLANs zu lesen, mit dem du verbunden bist, damit die Datennutzung pro Netzwerk gezählt werden kann. Dein Standort wird nie gespeichert oder geteilt.";

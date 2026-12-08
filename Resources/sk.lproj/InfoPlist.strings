@@ -22,3 +22,7 @@
 "NSNetworkVolumesUsageDescription" = "Vorssaint usporadúva potvrdené stiahnuté súbory z WhatsAppu do cieľového priečinka, ktorý výslovne vyberiete. Čistenie tiež hľadá zabudnuté snímky obrazovky, ak ich sem ukladáte.";
 "NSRemovableVolumesUsageDescription" = "Vorssaint usporadúva potvrdené stiahnuté súbory z WhatsAppu do cieľového priečinka, ktorý výslovne vyberiete. Čistenie tiež hľadá zabudnuté snímky obrazovky, ak ich sem ukladáte.";
 "NSCalendarsFullAccessUsageDescription" = "Zobrazte svoje nadchádzajúce udalosti v hornej časti obrazovky. Udalosti kalendára ostávajú na tomto Macu.";
+
+/* macOS Location permission prompt, used only to read the Wi-Fi network name. */
+"NSLocationUsageDescription" = "Vorssaint používa polohu len na zistenie názvu siete Wi-Fi, ku ktorej ste pripojení, aby sa využitie dát dalo počítať pre každú sieť zvlášť. Vaša poloha sa nikdy neukladá ani nezdieľa.";
+"NSLocationWhenInUseUsageDescription" = "Vorssaint používa polohu len na zistenie názvu siete Wi-Fi, ku ktorej ste pripojení, aby sa využitie dát dalo počítať pre každú sieť zvlášť. Vaša poloha sa nikdy neukladá ani nezdieľa.";

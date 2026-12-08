@@ -22,3 +22,7 @@
 "NSNetworkVolumesUsageDescription" = "Vorssaint 将确认的 WhatsApp 下载整理到你明确选择的目标文件夹中。如果你把截图保存在这里，清理功能还会查找被遗忘的截图。";
 "NSRemovableVolumesUsageDescription" = "Vorssaint 将确认的 WhatsApp 下载整理到你明确选择的目标文件夹中。如果你把截图保存在这里，清理功能还会查找被遗忘的截图。";
 "NSCalendarsFullAccessUsageDescription" = "在屏幕顶部显示即将到来的日程。日历事件仅保留在这台 Mac 上。";
+
+/* macOS Location permission prompt, used only to read the Wi-Fi network name. */
+"NSLocationUsageDescription" = "Vorssaint 仅使用定位读取你所连接的无线局域网名称，以便按网络统计数据用量。你的位置绝不会被存储或分享。";
+"NSLocationWhenInUseUsageDescription" = "Vorssaint 仅使用定位读取你所连接的无线局域网名称，以便按网络统计数据用量。你的位置绝不会被存储或分享。";
